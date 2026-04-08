@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 핵심 용어 가이드</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/pretendard/1.3.9/variable/pretendardvariable.min.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0E13;
+    --surface: #12161D;
+    --surface2: #1A1F2A;
+    --border: #252B38;
+    --text: #E2E6EE;
+    --text-dim: #8A92A3;
+    --text-muted: #5A6275;
+    --stage1: #34D399;
+    --stage1-bg: rgba(52,211,153,0.08);
+    --stage2: #FB923C;
+    --stage2-bg: rgba(251,146,60,0.08);
+    --stage3: #60A5FA;
+    --stage3-bg: rgba(96,165,250,0.08);
+    --stage4: #C084FC;
+    --stage4-bg: rgba(192,132,252,0.08);
+    --stage5: #94A3B8;
+    --stage5-bg: rgba(148,163,184,0.06);
+    --accent: #F472B6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  body {
+    font-family: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 64px 0 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(244,114,182,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #E2E6EE 30%, #94A3B8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.8;
+    max-width: 600px;
+  }
+
+  /* ── INTRO SECTION ── */
+  .intro-section {
+    padding: 48px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .intro-section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  .intro-body {
+    font-size: 14.5px;
+    color: var(--text-dim);
+    line-height: 2;
+  }
+
+  .intro-body p {
+    margin-bottom: 16px;
+  }
+
+  .intro-body strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .intro-highlight {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 28px 0;
+  }
+
+  .intro-highlight p {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.9;
+    margin-bottom: 0;
+  }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow-section {
+    padding: 48px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .flow-section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .flow-section .subtitle {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 32px;
+    line-height: 1.8;
+  }
+
+  .flow-pipeline {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+    margin-bottom: 32px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .flow-stage {
+    flex: 1;
+    min-width: 150px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .flow-stage:hover { transform: translateY(-2px); }
+
+  .flow-card {
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+    height: 100%;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .flow-stage:nth-child(1) .flow-card { background: var(--stage1-bg); }
+  .flow-stage:nth-child(2) .flow-card { background: var(--stage2-bg); }
+  .flow-stage:nth-child(3) .flow-card { background: var(--stage3-bg); }
+  .flow-stage:nth-child(4) .flow-card { background: var(--stage4-bg); }
+
+  .flow-stage:nth-child(1) .flow-card:hover { border-color: var(--stage1); }
+  .flow-stage:nth-child(2) .flow-card:hover { border-color: var(--stage2); }
+  .flow-stage:nth-child(3) .flow-card:hover { border-color: var(--stage3); }
+  .flow-stage:nth-child(4) .flow-card:hover { border-color: var(--stage4); }
+
+  .flow-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .flow-stage:nth-child(1) .flow-num { color: var(--stage1); }
+  .flow-stage:nth-child(2) .flow-num { color: var(--stage2); }
+  .flow-stage:nth-child(3) .flow-num { color: var(--stage3); }
+  .flow-stage:nth-child(4) .flow-num { color: var(--stage4); }
+
+  .flow-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .flow-en {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    color: var(--text-muted);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .flow-desc {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    line-height: 1.9;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+
+  .flow-desc p { margin-bottom: 12px; }
+  .flow-desc p:last-child { margin-bottom: 0; }
+
+  /* ── NAV ── */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,14,19,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+  }
+
+  .nav-inner {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .nav-btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+
+  .nav-btn:hover {
+    background: var(--surface2);
+    color: var(--text);
+  }
+
+  .nav-btn.active {
+    border-color: var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ── ACTION GUIDE ── */
+  .action-guide {
+    margin-top: 36px;
+  }
+
+  .action-guide-header {
+    margin-bottom: 24px;
+  }
+
+  .action-guide-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .action-guide-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .action-guide-sub {
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+
+  .action-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .action-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    border-left: 4px solid;
+  }
+
+  .ac1 { border-left-color: var(--stage1); }
+  .ac2 { border-left-color: var(--stage2); }
+  .ac3 { border-left-color: var(--stage3); }
+  .ac4 { border-left-color: var(--stage4); }
+
+  .action-stage {
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .ac1 .action-stage { color: var(--stage1); }
+  .ac2 .action-stage { color: var(--stage2); }
+  .ac3 .action-stage { color: var(--stage3); }
+  .ac4 .action-stage { color: var(--stage4); }
+
+  .action-question {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+
+  .action-do {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+
+  .action-do-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .action-do p {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    line-height: 1.85;
+    margin-bottom: 12px;
+  }
+
+  .action-do p:last-child {
+    margin-bottom: 0;
+  }
+
+  .action-do strong {
+    color: var(--text);
+  }
+
+  /* ── CATEGORY ── */
+  .category-section {
+    padding: 48px 0 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  .cat-header {
+    margin-bottom: 28px;
+  }
+
+  .cat-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .cat-title {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .cat-subtitle {
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  /* ── TERM CARDS ── */
+  .term-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .term-card:hover {
+    border-color: #3A4155;
+  }
+
+  .term-header {
+    padding: 18px 22px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    user-select: none;
+  }
+
+  .term-name {
+    font-size: 15.5px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .term-def {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .term-toggle {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 300;
+    flex-shrink: 0;
+    transition: all 0.25s;
+    color: var(--text-muted);
+    background: var(--surface2);
+    margin-top: 2px;
+  }
+
+  .term-card.open .term-toggle {
+    transform: rotate(45deg);
+  }
+
+  .term-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .term-card.open .term-body {
+    max-height: 500px;
+  }
+
+  .term-body-inner {
+    padding: 0 22px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .detail-box {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 14px;
+  }
+
+  .detail-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .detail-text {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    line-height: 1.85;
+  }
+
+  .tip-box {
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 10px;
+    border-left: 3px solid;
+  }
+
+  .tip-label {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .tip-text {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist-section {
+    padding: 48px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .check-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 12px;
+  }
+
+  .check-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .check-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .check-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .check-body {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    line-height: 1.9;
+    margin-left: 42px;
+  }
+
+  .check-source {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    margin-left: 42px;
+    font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 32px 0 48px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .footer p {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  /* ── STAGE COLORS ── */
+  .s1 .cat-label { color: var(--stage1); }
+  .s1 .term-card.open { border-color: rgba(52,211,153,0.3); }
+  .s1 .tip-box { border-color: var(--stage1); background: var(--stage1-bg); }
+  .s1 .tip-label { color: var(--stage1); }
+  .s1 .tip-text { color: rgba(52,211,153,0.85); }
+
+  .s2 .cat-label { color: var(--stage2); }
+  .s2 .term-card.open { border-color: rgba(251,146,60,0.3); }
+  .s2 .tip-box { border-color: var(--stage2); background: var(--stage2-bg); }
+  .s2 .tip-label { color: var(--stage2); }
+  .s2 .tip-text { color: rgba(251,146,60,0.85); }
+
+  .s3 .cat-label { color: var(--stage3); }
+  .s3 .term-card.open { border-color: rgba(96,165,250,0.3); }
+  .s3 .tip-box { border-color: var(--stage3); background: var(--stage3-bg); }
+  .s3 .tip-label { color: var(--stage3); }
+  .s3 .tip-text { color: rgba(96,165,250,0.85); }
+
+  .s4 .cat-label { color: var(--stage4); }
+  .s4 .term-card.open { border-color: rgba(192,132,252,0.3); }
+  .s4 .tip-box { border-color: var(--stage4); background: var(--stage4-bg); }
+  .s4 .tip-label { color: var(--stage4); }
+  .s4 .tip-text { color: rgba(192,132,252,0.85); }
+
+  .s5 .cat-label { color: var(--stage5); }
+  .s5 .term-card.open { border-color: rgba(148,163,184,0.3); }
+  .s5 .tip-box { border-color: var(--stage5); background: var(--stage5-bg); }
+  .s5 .tip-label { color: var(--stage5); }
+  .s5 .tip-text { color: rgba(148,163,184,0.85); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero, .intro-section, .flow-section, .category-section, .checklist-section {
+    animation: fadeUp 0.5s ease both;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 26px; }
+    .flow-pipeline { flex-direction: column; gap: 8px; }
+    .flow-arrow { justify-content: center; transform: rotate(90deg); padding: 4px 0; }
+    .flow-stage { min-width: auto; }
+    .container { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-label">AI Practitioner's Reference · 2025–2026</div>
+    <h1>AI를 제대로 활용하기 위한<br>핵심 용어 가이드</h1>
+    <p class="hero-sub">
+      AI를 도구로 잘 쓰려면, 그 도구가 어떻게 작동하고 어디서 실패하는지 알아야 합니다.<br>
+      이 가이드는 실무자가 꼭 알아야 할 용어들을 하나의 흐름으로 정리합니다.
+    </p>
+  </div>
+</div>
+
+<!-- ═══════ WHY THIS MATTERS ═══════ -->
+<div class="intro-section">
+  <div class="container">
+    <h2>왜 이 용어들을 알아야 하는가</h2>
+    <div class="intro-body">
+      <p>
+        AI를 단순히 '질문하고 답변받는 도구'로만 사용한다면, 용어를 몰라도 됩니다. 
+        하지만 <strong>업무에 AI를 체계적으로 통합</strong>하려는 순간, 문제가 발생합니다.
+      </p>
+      <p>
+        모델이 자신 있게 틀린 답을 내놓을 때(환각), 긴 대화에서 초기 지시를 잊어버릴 때(컨텍스트 부식), 
+        같은 질문에 매번 다른 답을 할 때(샘플링) — 이런 현상들은 AI의 '기분'이 아니라, 
+        명확한 기술적 원인이 있는 <strong>예측 가능하고 관리 가능한 행동</strong>입니다.
+      </p>
+      <p>
+        용어를 안다는 것은 단어를 외우는 것이 아닙니다. 
+        <strong>AI가 왜 그렇게 행동하는지 이해하고, 어디를 조절해야 원하는 결과를 얻을 수 있는지 아는 것</strong>입니다.
+        마치 자동차를 운전하려면 엔진의 원리까지는 몰라도 계기판을 읽을 줄은 알아야 하는 것처럼, 
+        AI를 활용하는 사람이라면 이 '계기판'의 용어는 반드시 알아야 합니다.
+      </p>
+
+      <div class="intro-highlight">
+        <p>
+          특히 2025년 이후, 업계는 단순한 Prompt Engineering(문구 다듬기)에서 
+          <strong>Context Engineering(정보 생태계 설계)</strong>으로 빠르게 전환하고 있습니다. 
+          Gartner는 2026년까지 이것이 엔터프라이즈 AI 인프라의 기초가 될 것으로 전망했습니다. 
+          이 전환의 의미를 이해하려면, 아래의 4단계 흐름을 먼저 이해해야 합니다.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 4-STAGE FLOW ═══════ -->
+<div class="flow-section">
+  <div class="container">
+    <h2>AI 활용의 4단계 흐름</h2>
+    <p class="subtitle">
+      아래 네 단계는 AI의 작동 원리이자, 동시에 사용자가 개입할 수 있는 지점입니다.<br>
+      각 단계를 이해하면 AI의 강점은 극대화하고 약점은 관리할 수 있습니다.
+    </p>
+
+    <div class="flow-pipeline">
+      <div class="flow-stage" onclick="scrollToSection('sec-generation')">
+        <div class="flow-card">
+          <div class="flow-num">STAGE 01</div>
+          <div class="flow-title">생성</div>
+          <div class="flow-en">Generation</div>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-stage" onclick="scrollToSection('sec-hallucination')">
+        <div class="flow-card">
+          <div class="flow-num">STAGE 02</div>
+          <div class="flow-title">환각</div>
+          <div class="flow-en">Hallucination</div>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-stage" onclick="scrollToSection('sec-context')">
+        <div class="flow-card">
+          <div class="flow-num">STAGE 03</div>
+          <div class="flow-title">컨텍스트</div>
+          <div class="flow-en">Context</div>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-stage" onclick="scrollToSection('sec-harness')">
+        <div class="flow-card">
+          <div class="flow-num">STAGE 04</div>
+          <div class="flow-title">제어</div>
+          <div class="flow-en">Harness &amp; Agent</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-desc">
+      <p>
+        <strong>모델이 텍스트를 생성하고(Generation)</strong> → 그 과정에서 <strong>환각이 발생할 수 있으니(Hallucination)</strong> → 
+        <strong>컨텍스트를 잘 설계하여 품질을 높이고(Context)</strong> → 
+        <strong>하네스·에이전트 프레임워크로 전체를 제어한다(Harness/Agent)</strong>.
+      </p>
+      <p>
+        이 흐름은 단순한 나열이 아닙니다. <strong>각 단계가 다음 단계의 존재 이유</strong>가 됩니다. 
+        생성이 있으니 환각이 존재하고, 환각이 있으니 컨텍스트 관리가 필요하며, 
+        복잡한 컨텍스트를 다루려면 구조화된 제어 프레임워크가 필수적입니다. 
+        이 연쇄를 이해하면, AI 관련 신기술이 등장해도 그것이 <strong>어느 단계의 문제를 해결하려는 것인지</strong> 즉시 파악할 수 있습니다.
+      </p>
+    </div>
+
+    <!-- ── SO WHAT? 실무 행동 가이드 ── -->
+    <div class="action-guide">
+      <div class="action-guide-header">
+        <div class="action-guide-label">SO WHAT?</div>
+        <div class="action-guide-title">그래서, 실무에서 뭘 어떻게 하면 되는가</div>
+        <div class="action-guide-sub">각 단계에서 당장 실천할 수 있는 구체적인 행동입니다.</div>
+      </div>
+
+      <div class="action-row">
+        <div class="action-card ac1">
+          <div class="action-stage">STAGE 01 · 생성</div>
+          <div class="action-question">출력 품질이 들쑥날쑥할 때</div>
+          <div class="action-do">
+            <div class="action-do-label">이렇게 하세요</div>
+            <p><strong>Temperature를 용도에 맞게 고정하라.</strong> 보고서·데이터 분석은 0.1~0.3, 아이디어·카피라이팅은 0.7~0.9. API를 쓴다면 코드에 명시하고, Claude.ai에서는 같은 질문을 할 때 "정확하게 답해줘" vs "자유롭게 브레인스토밍해줘"로 톤을 구분하라.</p>
+            <p><strong>Max Tokens을 제한하라.</strong> 응답이 너무 길어 핵심을 놓치는 문제의 80%는 출력 길이를 제한하면 해결된다.</p>
+          </div>
+        </div>
+
+        <div class="action-card ac2">
+          <div class="action-stage">STAGE 02 · 환각</div>
+          <div class="action-question">AI가 자신 있게 틀린 답을 내놓을 때</div>
+          <div class="action-do">
+            <div class="action-do-label">이렇게 하세요</div>
+            <p><strong>숫자·날짜·고유명사·인용은 무조건 검증하라.</strong> 환각이 가장 빈번한 영역이다. AI 출력에 "출처를 명시해줘"를 추가하면 검증이 쉬워진다.</p>
+            <p><strong>검색(Search/RAG)을 켜라.</strong> Claude의 웹 검색, ChatGPT의 Browse 기능 — 이것만 켜도 사실성 환각이 크게 줄어든다. 내부 문서 기반 작업이라면 해당 문서를 직접 첨부하라.</p>
+            <p><strong>"모르면 모른다고 말해"를 지시에 포함하라.</strong> 단순하지만 효과적인 환각 방지 프롬프트이다.</p>
+          </div>
+        </div>
+
+        <div class="action-card ac3">
+          <div class="action-stage">STAGE 03 · 컨텍스트</div>
+          <div class="action-question">대화가 길어질수록 AI가 초기 지시를 잊을 때</div>
+          <div class="action-do">
+            <div class="action-do-label">이렇게 하세요</div>
+            <p><strong>시스템 프롬프트에 역할·규칙·출력 형식을 명확히 정의하라.</strong> "너는 ~이다. ~형식으로 답하라. ~은 하지 마라." 이 세 가지만 써도 일관성이 크게 올라간다.</p>
+            <p><strong>긴 대화보다 새 대화를 시작하라.</strong> 맥락이 꼬였다 싶으면 핵심 내용을 정리해서 새 대화에 붙여넣는 것이 컨텍스트 부식(Context Rot)에 대한 가장 쉬운 해법이다.</p>
+            <p><strong>관련 자료는 '첨부'하라.</strong> "이 문서를 기반으로 답해줘"라고 파일을 직접 첨부하면, 모델이 학습 데이터가 아닌 해당 문서에 고정(Grounding)된다.</p>
+          </div>
+        </div>
+
+        <div class="action-card ac4">
+          <div class="action-stage">STAGE 04 · 제어</div>
+          <div class="action-question">반복 작업을 자동화하거나, AI 출력의 품질을 일정하게 유지하고 싶을 때</div>
+          <div class="action-do">
+            <div class="action-do-label">이렇게 하세요</div>
+            <p><strong>입력 → 생성 → 검증의 3단계를 항상 의식하라.</strong> 수동이든 자동이든, AI 출력을 바로 쓰지 말고 한 번 거르는 단계를 두라. 가장 간단한 형태는 "이 답변을 검토하고 오류가 있으면 지적해줘"라고 같은 AI에게 다시 묻는 것이다.</p>
+            <p><strong>반복 작업은 프롬프트 템플릿으로 만들라.</strong> 매번 비슷한 지시를 타이핑하고 있다면, 그것을 복사-붙여넣기 할 수 있는 템플릿으로 정리하라. 이것이 '하네스'의 가장 기초적인 형태이다.</p>
+            <p><strong>MCP/도구 연결을 활용하라.</strong> Claude에서 Slack, Google Drive, Jira 등을 연결하면 AI가 직접 정보를 가져와서 작업할 수 있다. 수동으로 복사-붙여넣기하던 것을 자동화하는 첫걸음이다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ STICKY NAV ═══════ -->
+<div class="sticky-nav" id="stickyNav">
+  <div class="container">
+    <div class="nav-inner">
+      <button class="nav-btn active" onclick="scrollToSection('sec-generation')">1. 생성</button>
+      <button class="nav-btn" onclick="scrollToSection('sec-hallucination')">2. 환각</button>
+      <button class="nav-btn" onclick="scrollToSection('sec-context')">3. 컨텍스트</button>
+      <button class="nav-btn" onclick="scrollToSection('sec-harness')">4. 제어</button>
+      <button class="nav-btn" onclick="scrollToSection('sec-background')">배경 지식</button>
+      <button class="nav-btn" onclick="scrollToSection('sec-checklist')">실전 체크리스트</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- STAGE 1: GENERATION                     -->
+<!-- ═══════════════════════════════════════ -->
+<div class="category-section s1" id="sec-generation">
+  <div class="container">
+    <div class="cat-header">
+      <div class="cat-label">STAGE 01</div>
+      <div class="cat-title">생성 Generation</div>
+      <div class="cat-subtitle">모델이 텍스트를 만들어내는 과정과 그 메커니즘</div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Token 토큰</div>
+          <div class="term-def">LLM이 처리하는 텍스트의 최소 단위. 단어 또는 단어 조각으로, 모델은 토큰 단위로 '생각'한다.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">한국어의 경우 한 글자가 1~2토큰을 차지하며, 영어보다 토큰 효율이 낮다. API 비용과 context window 한계가 모두 토큰 단위로 계산되므로, 토큰은 AI 활용의 기본 '화폐 단위'와 같다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">같은 내용이라도 한국어는 영어 대비 1.5~2배 토큰을 소모한다. 비용·컨텍스트 관리 시 반드시 고려해야 한다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Inference 추론</div>
+          <div class="term-def">학습 완료된 모델이 입력을 받아 출력을 생성하는 과정. 우리가 Claude나 ChatGPT와 대화할 때 일어나는 것.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">Training(학습)과 대비되는 개념. 학습은 모델을 만드는 과정, 추론은 만들어진 모델을 사용하는 과정이다. 추론 시의 속도(latency)와 비용(cost per token)이 실무 적용의 핵심 지표가 된다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">API 선택 시 first token latency(첫 응답까지 시간)와 tokens/sec(생성 속도)를 반드시 비교하라. 사용자 경험에 직결된다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Temperature 온도</div>
+          <div class="term-def">모델 출력의 무작위성을 조절하는 핵심 파라미터. 낮으면 결정적, 높으면 창의적 출력을 생성한다.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">softmax 함수 적용 전 logit(원시 점수)을 스케일링하여 확률 분포를 조절한다. 낮은 값(0.1~0.3)은 가장 확률 높은 토큰을 선택하여 정확하고 일관된 출력을, 높은 값(0.7~1.0)은 낮은 확률의 토큰도 선택하여 다양하고 창의적인 출력을 만든다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">데이터 분석·코드 생성엔 0.1~0.3, 마케팅 카피·브레인스토밍엔 0.7~0.9. 기본값에 의존하지 말고 용도에 맞게 의식적으로 설정하라.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Top-p / Top-k 샘플링 파라미터</div>
+          <div class="term-def">다음 토큰 선택 시 후보 범위를 제한하는 방식. Top-k는 상위 k개로 고정, Top-p는 누적 확률 기준으로 동적 선택.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">Top-p(nucleus sampling)는 모델의 확신도에 따라 후보 수가 동적으로 변하므로 Top-k보다 유연하다. Temperature와 함께 출력의 다양성과 일관성을 조절한다. 2024~2026년에는 Min-P(최상위 토큰 대비 최소 확률 기준) 방식도 주목받고 있다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">Temperature와 Top-p 중 하나만 조절하는 것을 권장한다. 둘 다 극단적으로 설정하면 출력 품질이 급격히 떨어진다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Logit 로짓</div>
+          <div class="term-def">모델이 각 토큰에 대해 출력하는 원시 점수. softmax를 거쳐 확률 분포로 변환된다.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">Temperature, Top-k, Top-p 등 모든 샘플링 파라미터는 이 logit을 조작하여 최종 토큰 선택에 영향을 준다. logprobs API를 통해 직접 확인할 수 있으며, 이를 통해 모델의 '확신도'를 정량적으로 측정할 수 있다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">logprobs를 활용하면 모델이 확신하지 못하는 부분을 자동 감지하여 환각 위험을 사전에 파악할 수 있다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Max Tokens 최대 토큰</div>
+          <div class="term-def">모델이 한 번에 생성할 수 있는 최대 토큰 수. 응답 길이와 비용을 제어한다.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">Context window(입력+출력 합계)와 별개로, 출력만의 상한을 지정하는 파라미터이다. 너무 크면 비용 증가, 너무 작으면 응답이 중간에 잘린다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">용도별 적정값을 사전 테스트하라. 요약 작업은 500~1000, 보고서 생성은 2000~4000이 일반적인 시작점이다.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- STAGE 2: HALLUCINATION                  -->
+<!-- ═══════════════════════════════════════ -->
+<div class="category-section s2" id="sec-hallucination">
+  <div class="container">
+    <div class="cat-header">
+      <div class="cat-label">STAGE 02</div>
+      <div class="cat-title">환각 Hallucination</div>
+      <div class="cat-subtitle">모델이 틀릴 수 있는 이유와 유형, 그리고 대응법</div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Hallucination 환각</div>
+          <div class="term-def">모델이 사실이 아닌 내용을 유창하고 자신 있게 생성하는 현상. AI의 가장 핵심적인 한계이자 리스크.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">2025년 Anthropic 해석연구에 따르면, Claude 내부에는 '모를 때 대답을 거부하는' 회로가 존재하며, 환각은 이 회로가 부적절하게 억제될 때 발생한다. 바르셀로나대 연구(2025)는 환각이 계산 가능한 LLM의 이론적으로 불가피한 특성임을 수학적으로 증명했다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">환각은 '버그'가 아닌 '구조적 한계'이다. '제거'가 아닌 '관리'의 관점으로 접근하라. 숫자·날짜·고유명사·인용이 포함된 출력은 항상 교차 검증하라.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Factuality Hallucination 사실성 환각</div>
+          <div class="term-def">모델 출력이 검증 가능한 현실 세계의 사실과 모순되는 경우.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">예시: 존재하지 않는 논문 인용, 허구의 법률 판례 생성, 잘못된 통계 수치 제시. 2023년 뉴욕 변호사가 ChatGPT가 생성한 허구의 판례를 법원에 제출하여 제재받은 사건이 대표적이다. 2025년에는 Deloitte의 호주 정부 보고서에서도 허구의 학술 출처가 발견되었다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">고위험 분야(법률, 의료, 재무)에서는 AI 출력을 '초안'으로만 취급하고, 반드시 원본 소스와 대조하라.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Faithfulness Hallucination 충실성 환각</div>
+          <div class="term-def">모델 출력이 주어진 입력·컨텍스트에서 벗어나거나 내부적으로 모순되는 경우.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">세 가지 하위 유형이 있다. 지시 불일치(사용자 지시를 무시), 컨텍스트 불일치(제공된 문서와 다른 내용 생성), 논리 불일치(출력 내부의 자기모순). 긴 문서 요약이나 복잡한 지시에서 특히 빈번하다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">출력을 원문과 대조하는 습관이 필수적이다. 자동화된 Faithfulness 평가 도구(RAGAS, DeepEval 등)도 활용할 수 있다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Grounding 그라운딩</div>
+          <div class="term-def">모델의 출력을 외부 사실·데이터에 '고정'시켜 환각을 줄이는 기법의 총칭.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">RAG, 도구 사용(tool use), 사실 확인 체인 등이 모두 그라운딩 기법에 해당한다. 2025년 이후에는 모델 자체의 불확실성 표현(uncertainty display), 인용 제공 등도 그라운딩의 일부로 인식되고 있다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">그라운딩 없는 LLM은 '기억에만 의존하는 전문가'와 같다. 중요한 의사결정에는 반드시 외부 소스를 연결하라.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">RAG Retrieval-Augmented Generation</div>
+          <div class="term-def">검색 증강 생성. 모델이 답변 전에 외부 지식 베이스에서 관련 정보를 검색하여 컨텍스트에 주입하는 패턴.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">환각 방지의 실전 표준. Embedding(문서의 의미를 수치화) → Vector DB(유사도 기반 저장소) → Retrieval(관련 정보 검색) → Generation(검색 결과를 포함하여 생성)의 파이프라인으로 구성된다. 2025~2026년에는 Context Engineering의 핵심 구성 요소로 재정의되고 있다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">RAG 품질은 chunking(문서 분할) 전략, embedding 모델 선택, reranking 로직에 크게 좌우된다. 단순히 '연결'만 하면 오히려 noise가 되므로 파이프라인 전체를 설계해야 한다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Confabulation 작화</div>
+          <div class="term-def">환각의 동의어. 신경과학에서 차용한 표현으로, '창의적 빈칸 채우기'라는 뉘앙스.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">일부 연구자는 'hallucination'이 모델에 인간적 경험을 부여한다고 비판하며 confabulation을 선호한다. 2024년 노벨위원회도 AI 단백질 생성에 대해 '환각' 대신 '상상적 생성'이라는 표현을 사용했다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">업계에서 두 용어가 혼용되므로 모두 알아두어야 한다. 맥락상 같은 현상을 가리킨다.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- STAGE 3: CONTEXT                        -->
+<!-- ═══════════════════════════════════════ -->
+<div class="category-section s3" id="sec-context">
+  <div class="container">
+    <div class="cat-header">
+      <div class="cat-label">STAGE 03</div>
+      <div class="cat-title">컨텍스트 관리 Context</div>
+      <div class="cat-subtitle">모델에게 '무엇을 알게 할 것인가'를 설계하는 분야</div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Context Window 컨텍스트 윈도우</div>
+          <div class="term-def">모델이 한 번에 처리할 수 있는 토큰의 최대 범위. 이 창 안에 있는 정보만 모델이 '인지'한다.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">Claude 200K, GPT-4o 128K, Gemini 2.5 Pro 1M 토큰. 하지만 크다고 좋은 것이 아니다 — Liu et al.의 'Lost in the Middle' 연구에 따르면 모델은 컨텍스트의 처음과 끝은 잘 참조하지만 중간은 놓치는 경향이 있다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">컨텍스트 윈도우를 RAM처럼 생각하라. 크기보다 '무엇을 넣고 무엇을 빼는지'가 출력 품질을 결정한다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Context Rot 컨텍스트 부식</div>
+          <div class="term-def">긴 대화나 멀티스텝 작업에서 초기 지시가 점점 희석되어 모델이 원래 의도를 잃어버리는 현상.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">'Lost in the Middle' 현상과 밀접하게 관련된다. 무관한 토큰이 쌓이면 모델의 attention이 분산되어 정확도가 떨어진다. 에이전트 시스템에서 특히 치명적이며, 이를 해결하기 위한 상태 관리 시스템(GSD-lite 등)이 필요한 이유이다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">긴 대화에서는 주기적으로 핵심 지시를 반복하거나, 체크포인트 시스템으로 상태를 명시적으로 관리하라.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Context Engineering 컨텍스트 엔지니어링</div>
+          <div class="term-def">2025년 중반 등장. 프롬프트만이 아닌, 모델이 추론 시 접근하는 전체 정보 생태계를 설계하는 분야.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">Anthropic이 정의: 'LLM이 작동 중 접근하는 완전한 정보 생태계를 설계하고 관리하는 것'. Shopify CEO Tobi Lütke와 전 OpenAI 연구자 Andrej Karpathy가 2025년 6월 공식 지지하며 급속히 확산. 시스템 프롬프트(절차적 기억), 대화 이력(단기 기억), 사용자 선호(일화적 기억), RAG 검색(의미적 기억) 등을 포괄한다. Gartner는 2026년까지 엔터프라이즈 AI의 기초가 될 것으로 전망.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">Prompt Engineering은 Context Engineering의 부분집합이다. '무엇을 물을 것인가'에서 '모델이 볼 수 있는 전체 세계를 어떻게 구성할 것인가'로 사고를 전환하라.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Prompt Engineering 프롬프트 엔지니어링</div>
+          <div class="term-def">모델에 주어지는 입력(프롬프트)을 설계·최적화하여 원하는 출력을 유도하는 기법.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">주요 기법: Zero-shot(예시 없이 지시), Few-shot(소수 예시 제공), Chain-of-Thought(단계적 추론 유도), Tree-of-Thought(다중 추론 경로 탐색), Self-Consistency(다수 답변 후 일관된 답 선택). 2024년 조사에서 50개 이상의 텍스트 기반 프롬프팅 기법이 확인되었다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">2026년 기준, 모델의 지시 이해 능력이 크게 향상되어 '프롬프트 해킹'보다 '명확한 의도 전달과 구조적 컨텍스트 제공'이 더 중요해졌다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Chain-of-Thought (CoT) 사고 연쇄</div>
+          <div class="term-def">'단계별로 생각하라'고 지시하여 복잡한 추론 성능을 높이는 프롬프팅 기법.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">2022년 Google 연구진이 제안. 수학·논리·코드 등 다단계 추론에서 정확도를 크게 향상시킨다. OpenAI의 o1/o3 시리즈와 같은 '추론 모델'은 내부적으로 다중 CoT를 생성하고 최선을 선택하는 방식으로 동작한다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">'Think step by step' 한 문장으로도 효과가 있지만, 구체적인 추론 단계를 제시하면 더 효과적이다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">In-Context Learning (ICL) 문맥 내 학습</div>
+          <div class="term-def">파인튜닝 없이 프롬프트 안에 예시를 제공하는 것만으로 모델이 패턴을 학습하는 능력.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">Few-shot prompting이 대표적 형태. 모델의 가중치를 변경하지 않고도 새로운 작업을 수행하게 할 수 있다는 점에서 LLM의 핵심 능력 중 하나이다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">예시의 품질과 형식이 결과를 크게 좌우한다. 3~5개의 고품질 예시가 10개의 저품질 예시보다 낫다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">System Prompt 시스템 프롬프트</div>
+          <div class="term-def">대화 전체에 걸쳐 모델의 행동·페르소나·규칙을 정의하는 최상위 지시.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">Context Engineering에서 '절차적 기억(procedural memory)'에 해당. 2025~2026년 모범 사례에서는 PLAN MODE(맥락 파악·전략 수립)와 ACT MODE(단계별 실행)를 구분하여 설계하면 오류가 줄어든다는 접근이 주목받고 있다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">시스템 프롬프트는 '모델의 운영 체제'와 같다. 명확한 역할, 제약, 출력 형식을 정의할수록 일관된 품질을 얻는다.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- STAGE 4: HARNESS & AGENT                -->
+<!-- ═══════════════════════════════════════ -->
+<div class="category-section s4" id="sec-harness">
+  <div class="container">
+    <div class="cat-header">
+      <div class="cat-label">STAGE 04</div>
+      <div class="cat-title">제어 Harness &amp; Agent</div>
+      <div class="cat-subtitle">AI를 구조화된 틀 안에서 안전하고 효과적으로 운용하는 방법</div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Harness 하네스</div>
+          <div class="term-def">AI의 출력을 제어·평가·운용하기 위한 구조화된 프레임워크. 모델을 '풀어놓지 않고' 관리하는 시스템.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">Eval Harness(모델 성능 평가 프레임워크), Test Harness(테스트 자동화 환경), AI Harness(Planner→Generator→Evaluator와 같은 멀티스텝 파이프라인) 등의 형태로 사용된다. 원래 '마구(말 장비)'라는 뜻에서, '강력한 힘을 통제하는 구조'라는 메타포로 확장되었다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">프로덕션에서 LLM을 쓸 때는 반드시 하네스 구조가 필요하다. 최소한 입력 검증 → 생성 → 출력 검증의 3단계를 항상 고려하라.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Agent / Agentic AI 에이전트</div>
+          <div class="term-def">도구를 사용하고, 환경을 관찰하며, 멀티스텝 계획을 실행하는 자율적 AI 시스템.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">핵심 루프: 관찰(Observe) → 계획(Plan) → 행동(Act) → 검증(Verify). LangChain 2025년 보고서에 따르면 57%의 조직이 AI 에이전트를 프로덕션에 배포했으나, 32%가 품질을 최대 장벽으로 꼽았으며 대부분의 실패 원인은 모델 자체가 아닌 부실한 컨텍스트 관리였다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">에이전트가 복잡해질수록 실패 지점이 기하급수적으로 늘어난다. 단계별 관찰·디버깅 도구(LangSmith, LangFuse)가 필수적이다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Tool Use / Function Calling 도구 사용</div>
+          <div class="term-def">모델이 외부 API, 데이터베이스, 계산기 등의 도구를 호출하여 한계를 보완하는 메커니즘.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">모델이 '이 도구를 이 파라미터로 호출해야 한다'는 구조화된 출력을 생성하면, 시스템이 실제 도구를 실행하고 결과를 다시 모델에 전달한다. Toolformer(2023) 연구에서 체계화되었다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">Tool use는 환각 방지의 핵심 수단이다. 모델에게 '계산하라'고 하지 말고 '계산기를 호출하라'고 설계하라.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">MCP Model Context Protocol</div>
+          <div class="term-def">Anthropic이 제안한 프로토콜. LLM이 외부 서비스와 도구에 표준화된 방식으로 연결되게 하는 인터페이스 규격.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">USB가 다양한 장치를 표준 방식으로 연결하듯, MCP는 LLM과 외부 서비스를 표준 방식으로 연결한다. Atlassian, Slack, Google Drive, Notion 등 주요 서비스의 MCP 서버가 이미 존재한다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">MCP를 활용하면 코드 없이도 LLM에 새 도구를 연결할 수 있다. 생태계가 빠르게 확장 중이므로 주시할 가치가 있다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">ReAct Reasoning + Acting</div>
+          <div class="term-def">에이전트가 추론(Thought)과 행동(Action)을 번갈아 수행하는 핵심 패턴.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">Yao et al.(2023) 제안. 생각 → 도구 호출 → 관찰 → 다시 생각의 루프로 구성. 단순 CoT보다 실세계 작업에서 높은 성능을 보이며, 대부분의 에이전트 프레임워크의 기본 패턴이 되었다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">ReAct는 에이전트의 '기본기'이다. 이 루프를 이해해야 더 복잡한 아키텍처(Multi-agent, Plan-and-Execute)를 설계할 수 있다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Guardrails 가드레일</div>
+          <div class="term-def">모델의 입출력을 런타임에서 모니터링하고 제어하는 프로그래밍적 안전장치.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">Alignment(학습 시 내재화)과 구분된다. Alignment은 모델을 훈련시키는 과정이고, Guardrails은 이미 배포된 모델의 행동을 실시간으로 제한한다. 입력 가드(프롬프트 인젝션·탈옥 시도 차단)와 출력 가드(환각·PII 유출·유해 콘텐츠 필터)로 나뉜다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">정렬된 모델도 적대적 입력에서는 실패할 수 있다. Guardrails은 '마지막 방어선'으로 반드시 병행해야 한다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Orchestration 오케스트레이션</div>
+          <div class="term-def">여러 AI 에이전트, 도구 호출, 데이터 흐름을 조율하는 상위 제어 계층.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">LangGraph, CrewAI, AutoGen 등의 프레임워크가 대표적. 단일 에이전트의 한계를 넘어, 복수 에이전트가 역할을 분담(연구자→작성자→검수자)하여 복잡한 워크플로를 처리한다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">오케스트레이션은 '에이전트들의 매니저'이다. 각 에이전트의 역할, 소통 방식, 실패 처리 로직을 명확히 설계해야 한다.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- BACKGROUND KNOWLEDGE                    -->
+<!-- ═══════════════════════════════════════ -->
+<div class="category-section s5" id="sec-background">
+  <div class="container">
+    <div class="cat-header">
+      <div class="cat-label">BACKGROUND</div>
+      <div class="cat-title">배경 지식: 모델 학습 &amp; 정렬</div>
+      <div class="cat-subtitle">모델이 '어떻게 만들어지는가'를 이해하는 핵심 개념들</div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Pre-training 사전 학습</div>
+          <div class="term-def">대규모 텍스트 데이터에서 다음 토큰을 예측하여 모델의 기본 능력을 형성하는 단계.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">수십억 권의 책, 웹 페이지, 논문 등에서 패턴을 학습한다. 이 단계에서 모델은 언어 능력을 얻지만, 아직 지시를 잘 따르거나 안전하게 행동하지는 않는다. 후속 학습(SFT, RLHF)이 필요한 '원석' 상태이다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">사전 학습의 데이터 범위와 시점이 모델의 '지식 한계(knowledge cutoff)'를 결정한다. 이 한계 이후의 정보는 RAG나 Tool Use로 보완해야 한다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Fine-tuning 미세 조정</div>
+          <div class="term-def">사전 학습 모델을 특정 작업·도메인에 맞게 추가 학습시키는 과정.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">SFT(Supervised Fine-Tuning)가 가장 일반적. LoRA, QLoRA 등 효율적 미세 조정 기법도 존재한다. 주의: 2025년 연구(Hsiung et al.)에 따르면 미세 조정이 기존 안전 정렬(RLHF)을 '잊게' 할 수 있다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">대부분의 경우 프롬프트 엔지니어링 + RAG로 충분하다. 파인튜닝은 이것으로도 해결되지 않을 때의 다음 단계이다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">RLHF 인간 피드백 강화 학습</div>
+          <div class="term-def">인간 평가자의 순위 데이터로 보상 모델을 훈련한 뒤, 이를 통해 LLM을 인간 가치에 맞게 최적화하는 기법.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">OpenAI의 InstructGPT에서 대중화. 과정: 인간이 모델 출력을 순위 매김 → 보상 모델 훈련 → PPO(Proximal Policy Optimization)로 LLM 최적화. Anthropic의 Constitutional AI는 인간 대신 AI가 헌법적 원칙에 따라 피드백을 제공하는 변형 기법이다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">RLHF는 '모델이 왜 이렇게 대답하는가'를 이해하는 핵심이다. 거부, 경고, 특정 어조 등은 대부분 이 단계에서 학습된 것이다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Alignment 정렬</div>
+          <div class="term-def">모델의 행동을 인간의 의도·가치·안전 기준에 맞추는 전체 과정의 총칭.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">SFT, RLHF, Constitutional AI 등이 모두 정렬 기법. Guardrails(런타임 제어)와 구분되는 학습 시점의 내재화 과정이다. OpenAI의 'deliberative alignment'은 모델이 안전 규칙을 추론하면서 응답하는 접근이다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">정렬은 완벽하지 않다. 정렬된 모델도 적대적 입력이나 미세 조정으로 탈옥될 수 있으므로 Guardrails과 반드시 병행해야 한다.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-name">Eval / Benchmark 평가 / 벤치마크</div>
+          <div class="term-def">모델의 능력과 안전성을 체계적으로 측정하는 시험·지표 체계.</div>
+        </div>
+        <div class="term-toggle">+</div>
+      </div>
+      <div class="term-body"><div class="term-body-inner">
+        <div class="detail-box">
+          <div class="detail-label">상세 설명</div>
+          <div class="detail-text">TruthfulQA(사실성), MMLU(다분야 지식), HumanEval(코드), SWE-bench(실무 코딩), Red-teaming(적대적 테스트). 2025~2026년에는 Faithfulness, Context Recall, Answer Relevance 등 RAG 특화 지표와 LM Arena(사용자 투표 기반) 방식도 중요해졌다.</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 실전 팁</div>
+          <div class="tip-text">공개 벤치마크만으로 실무 성능을 판단하지 마라. 자신의 유즈케이스에 맞는 자체 eval을 설계하는 것이 가장 중요하다.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PRACTICAL CHECKLIST                     -->
+<!-- ═══════════════════════════════════════ -->
+<div class="checklist-section" id="sec-checklist">
+  <div class="container">
+    <div class="cat-header">
+      <div class="cat-label" style="color:var(--accent)">CHECKLIST</div>
+      <div class="cat-title">실전 체크리스트</div>
+      <div class="cat-subtitle">AI를 프로덕션에서 활용할 때 반드시 고려해야 할 검증된 사항들</div>
+    </div>
+
+    <div class="check-item">
+      <div class="check-head">
+        <div class="check-num">1</div>
+        <div class="check-title">환각은 '버그'가 아니라 '구조적 특성'이다</div>
+      </div>
+      <div class="check-body">바르셀로나대 연구(2025)는 환각이 계산 가능한 LLM에서 이론적으로 불가피함을 수학적으로 증명했다. Anthropic 해석연구(2025)는 환각이 모델 내부 '거부 회로'의 오작동에서 발생함을 밝혔다. '환각 제로'를 목표로 하지 말고, 환각을 감지하고 관리하는 시스템을 설계해야 한다.</div>
+      <div class="check-source">출처: Anthropic Interpretability Research 2025, Universitat de Barcelona Hallucination Taxonomy 2025</div>
+    </div>
+
+    <div class="check-item">
+      <div class="check-head">
+        <div class="check-num">2</div>
+        <div class="check-title">Prompt Engineering에서 Context Engineering으로 전환하라</div>
+      </div>
+      <div class="check-body">2025년 중반 Shopify CEO Tobi Lütke와 Andrej Karpathy가 Context Engineering 개념을 공식 지지하며 업계 전환이 시작되었다. 프롬프트 문구를 다듬는 것보다, 모델이 추론 시 접근하는 전체 정보 아키텍처(시스템 프롬프트, 대화 이력, 검색 문서, 도구, 메모리)를 설계하는 것이 프로덕션 품질의 핵심이다.</div>
+      <div class="check-source">출처: Gartner Context Engineering Report 2025, Anthropic Blog "Effective Context Engineering" 2025</div>
+    </div>
+
+    <div class="check-item">
+      <div class="check-head">
+        <div class="check-num">3</div>
+        <div class="check-title">Grounding은 선택이 아니라 필수이다</div>
+      </div>
+      <div class="check-body">RAG, Tool Use, 외부 데이터 연결 없이 LLM만 사용하면 환각 리스크가 매우 높다. 특히 비영어권(한국어 포함)과 멀티모달 작업에서는 2025년 벤치마크(Mu-SHROOM, CCHall) 기준으로 환각률이 영어 대비 유의미하게 높게 측정된다.</div>
+      <div class="check-source">출처: ACL CCHall Benchmark 2025, SemEval Mu-SHROOM 2025, Lakera LLM Hallucination Guide 2026</div>
+    </div>
+
+    <div class="check-item">
+      <div class="check-head">
+        <div class="check-num">4</div>
+        <div class="check-title">Temperature/Top-p를 의식적으로 설정하라</div>
+      </div>
+      <div class="check-body">모델 출력의 성격은 이 파라미터로 크게 달라진다. 정확성이 중요한 작업(데이터 분석, 코드, 사실 확인)은 Temperature 0.1~0.3, 창의성이 중요한 작업(마케팅 카피, 브레인스토밍)은 0.7~0.9. 기본값에 의존하지 말고 용도에 맞게 조절하라.</div>
+      <div class="check-source">출처: IBM LLM Temperature Guide 2025, AI21 Best Practices 2025</div>
+    </div>
+
+    <div class="check-item">
+      <div class="check-head">
+        <div class="check-num">5</div>
+        <div class="check-title">에이전트는 Observability 없이 운영하지 마라</div>
+      </div>
+      <div class="check-body">멀티스텝 에이전트에서는 각 단계의 오류가 누적(compounding error)된다. 'vibe check'이 아니라 LangSmith, LangFuse 등으로 모든 결정의 trace를 기록하고, Faithfulness·Context Recall 등의 메트릭으로 자동 평가해야 한다.</div>
+      <div class="check-source">출처: LangChain State of Agent Engineering 2025, RAGAS/DeepEval Evaluation Framework</div>
+    </div>
+
+    <div class="check-item">
+      <div class="check-head">
+        <div class="check-num">6</div>
+        <div class="check-title">자체 Eval을 설계하라</div>
+      </div>
+      <div class="check-body">공개 벤치마크 순위와 실무 성능은 다르다. 자신의 유즈케이스에 맞는 테스트 케이스를 만들고 반복 측정하라. '프롬프트를 코드처럼 다루라'는 원칙 — 버전 관리, 테스트, 반복 개선이 필수이다.</div>
+      <div class="check-source">출처: OpenAI Eval Best Practices, Anthropic Developer Documentation</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ FOOTER ═══════ -->
+<div class="footer">
+  <div class="container">
+    <p>
+      본 가이드의 모든 내용은 2025~2026년 기준 학술 논문, 공식 문서, 업계 리포트를 교차 검증하여 작성되었습니다.<br>
+      주요 출처: Anthropic · OpenAI · Gartner · IBM · ACM TOIS · Frontiers in AI · LangChain · Wikipedia<br>
+      <span style="opacity:0.5">Last updated: April 2026</span>
+    </p>
+  </div>
+</div>
+
+<script>
+function toggleCard(card) {
+  const wasOpen = card.classList.contains('open');
+  // Close all in same section
+  card.closest('.category-section, .checklist-section')
+    ?.querySelectorAll('.term-card.open')
+    .forEach(c => c.classList.remove('open'));
+  if (!wasOpen) card.classList.add('open');
+}
+
+// Nav state
+const sections = ['sec-generation','sec-hallucination','sec-context','sec-harness','sec-background','sec-checklist'];
+const navBtns = document.querySelectorAll('.nav-btn');
+let isScrolling = false;
+let scrollTimer = null;
+
+function setActiveNav(idx) {
+  navBtns.forEach(b => b.classList.remove('active'));
+  navBtns[idx]?.classList.add('active');
+}
+
+function scrollToSection(id) {
+  const idx = sections.indexOf(id);
+  if (idx !== -1) setActiveNav(idx);
+
+  // Suppress observer during smooth scroll
+  isScrolling = true;
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(() => { isScrolling = false; }, 800);
+
+  const el = document.getElementById(id);
+  if (!el) return;
+  const navH = document.getElementById('stickyNav')?.offsetHeight || 50;
+  const top = el.getBoundingClientRect().top + window.scrollY - navH - 12;
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+
+// Scroll-based active state (only when user scrolls manually)
+const observer = new IntersectionObserver(entries => {
+  if (isScrolling) return;
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const idx = sections.indexOf(entry.target.id);
+      if (idx !== -1) setActiveNav(idx);
+    }
+  });
+}, { rootMargin: '-100px 0px -55% 0px', threshold: 0 });
+
+sections.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) observer.observe(el);
+});
+</script>
+
+</body>
+</html>
